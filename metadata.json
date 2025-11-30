@@ -1,0 +1,5 @@
+{
+  "name": "Movie Feed",
+  "description": "A responsive movie streaming feed with infinite scroll, categories, and search functionality using the TMDB API.",
+  "requestFramePermissions": []
+}
