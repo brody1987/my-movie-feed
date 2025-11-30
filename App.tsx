@@ -30,7 +30,8 @@ const App: React.FC = () => {
     // Filters & UI
     const [activeCategory, setActiveCategory] = useState<Category>(Category.POPULAR);
     const [searchQuery, setSearchQuery] = useState('');
-    const [isSidebarOpen, setIsSidebarOpen] = useState(true); // Open by default for desktop
+    // Initialize sidebar state based on screen width (closed on mobile, open on desktop)
+    const [isSidebarOpen, setIsSidebarOpen] = useState(() => typeof window !== 'undefined' ? window.innerWidth >= 768 : true);
 
     const debouncedSearch = useDebounce(searchQuery, 500);
     const loaderRef = useRef<HTMLDivElement>(null);
@@ -158,7 +159,7 @@ const App: React.FC = () => {
     };
 
     return (
-        <div className="flex h-screen w-full overflow-hidden bg-background-dark text-[#EAEAEA]">
+        <div className="flex flex-col md:flex-row h-screen w-full overflow-hidden bg-background-dark text-[#EAEAEA]">
             
             {/* Player View Overlay */}
             {currentPlayerMovie && (
